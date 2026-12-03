@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotoGestor | Gestão de Oficina</title>
+
+    <style>
+        :root {
+            --black: #111111;
+            --graphite: #202020;
+            --yellow: #FFC400;
+            --white: #FFFFFF;
+            --gray: #A5A5A5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        header {
+            background: var(--graphite);
+            padding: 22px;
+            border-bottom: 3px solid var(--yellow);
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--yellow);
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            color: var(--gray);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        main {
+            padding: 25px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .status {
+            background: var(--graphite);
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .status h2 {
+            margin-top: 0;
+        }
+
+        #connectionStatus {
+            color: var(--yellow);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🏍️ MotoGestor</h1>
+        <p>GESTÃO PROFISSIONAL DE OFICINA E PEÇAS</p>
+    </header>
+
+    <main>
+        <section class="status">
+            <h2>Bem-vindo ao MotoGestor</h2>
+
+            <p>Sistema de gestão da sua oficina e loja de peças.</p>
+
+            <p>Conexão com o banco:</p>
+
+            <div id="connectionStatus">
+                Verificando configuração...
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        (function () {
+            const status = document.getElementById("connectionStatus");
+
+            if (!window.MOTOGESTOR_CONFIG) {
+                status.textContent = "Erro: configuração não encontrada.";
+                return;
+            }
+
+            const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } =
+                window.MOTOGESTOR_CONFIG;
+
+            if (!window.supabase || !window.supabase.createClient) {
+                status.textContent = "Erro ao carregar biblioteca Supabase.";
+                return;
+            }
+
+            window.motogestor = window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_PUBLISHABLE_KEY
+            );
+
+            status.textContent = "Cliente Supabase inicializado.";
+        })();
+    </script>
+
+</body>
+</html>
