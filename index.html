@@ -618,7 +618,48 @@
         document.getElementById("userRole").textContent =
             translateRole(membership.role);
     }
+// ATUALIZAR INDICADORES DO PAINEL
+async function updateDashboard(shopId) {
 
+    const tables = [
+        { table: "clients", element: "dashClients", label: "cadastrados" },
+        { table: "motorcycles", element: "dashMotorcycles", label: "cadastradas" },
+        { table: "products", element: "dashProducts", label: "cadastrados" }
+    ];
+
+    for (const item of tables) {
+
+        const { count, error } = await supabase
+            .from(item.table)
+            .select("*", { count: "exact", head: true })
+            .eq("shop_id", shopId);
+
+        const element = document.getElementById(item.element);
+
+        if (!error) {
+            element.textContent = `${count || 0} ${item.label}`;
+        } else {
+            console.error("Erro ao carregar " + item.table, error);
+            element.textContent = "Indisponível";
+        }
+    }
+
+    const { data: orders, error: ordersError } = await supabase
+        .from("service_orders")
+        .select("status")
+        .eq("shop_id", shopId)
+        .not("status", "in", '("finished","delivered","cancelled")');
+
+    const ordersElement = document.getElementById("dashOrders");
+
+    if (!ordersError) {
+        ordersElement.textContent =
+            `${orders.length} ordens`;
+    } else {
+        console.error("Erro ao carregar ordens", ordersError);
+        ordersElement.textContent = "Indisponível";
+    }
+}
 
     // LOGIN
     document.getElementById("loginForm")
