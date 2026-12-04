@@ -407,6 +407,415 @@
 
         </div>
 
+        <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotoGestor | Gestão de Oficina</title>
+
+    <style>
+        :root {
+            --black: #111111;
+            --graphite: #202020;
+            --card: #292929;
+            --yellow: #FFC400;
+            --white: #FFFFFF;
+            --gray: #A5A5A5;
+            --red: #E45B5B;
+            --green: #55B879;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        header {
+            background: var(--graphite);
+            padding: 20px;
+            border-bottom: 3px solid var(--yellow);
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--yellow);
+            font-size: 25px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            color: var(--gray);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1050px;
+            margin: auto;
+            padding: 25px 18px;
+        }
+
+        .login-container {
+            max-width: 420px;
+            margin: 45px auto;
+            padding: 30px;
+            background: var(--graphite);
+            border: 1px solid #383838;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px #0008;
+        }
+
+        .login-container h2 {
+            margin-top: 0;
+            color: var(--yellow);
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #151515;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--yellow);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 14px;
+        }
+
+        .primary-button {
+            width: 100%;
+            margin-top: 22px;
+            background: var(--yellow);
+            color: #111;
+        }
+
+        .primary-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .text-button {
+            display: block;
+            margin: 18px auto 0;
+            padding: 5px;
+            background: transparent;
+            color: var(--yellow);
+        }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .message.error {
+            display: block;
+            background: #512626;
+            color: #FFDADA;
+        }
+
+        .message.success {
+            display: block;
+            background: #183D28;
+            color: #C7F5D5;
+        }
+
+        .panel {
+            background: var(--graphite);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #383838;
+            margin-bottom: 20px;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: var(--yellow);
+        }
+
+        .welcome {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .module-card {
+            background: var(--card);
+            border: 1px solid #404040;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .module-card strong {
+            display: block;
+            color: var(--yellow);
+            margin-bottom: 8px;
+        }
+
+        .module-card span {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .account-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logout-button {
+            background: #3A2929;
+            color: #FFBABA;
+            padding: 10px 16px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #4B3D13;
+            color: var(--yellow);
+            font-size: 12px;
+            text-transform: capitalize;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .login-container {
+                margin: 20px auto;
+                padding: 23px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏍️ MotoGestor</h1>
+    <p>GESTÃO PROFISSIONAL DE OFICINA E PEÇAS</p>
+</header>
+
+<main>
+
+    <!-- LOGIN -->
+    <section id="loginView" class="login-container">
+
+        <h2>Acessar sistema</h2>
+
+        <p class="subtitle">
+            Entre com seus dados para acessar o MotoGestor.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">E-mail</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu e-mail"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Senha</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton" class="primary-button">
+                ENTRAR NO SISTEMA
+            </button>
+
+        </form>
+
+        <button id="forgotButton" class="text-button" type="button">
+            Esqueci minha senha
+        </button>
+
+        <div id="loginMessage" class="message"></div>
+
+    </section>
+
+
+    <!-- RECUPERAR SENHA -->
+    <section id="recoveryView" class="login-container hidden">
+
+        <h2>Recuperar acesso</h2>
+
+        <p class="subtitle">
+            Informe seu e-mail para receber as instruções de recuperação.
+        </p>
+
+        <form id="recoveryForm">
+
+            <label for="recoveryEmail">E-mail cadastrado</label>
+
+            <input
+                type="email"
+                id="recoveryEmail"
+                required
+                placeholder="Digite seu e-mail"
+            >
+
+            <button type="submit" class="primary-button">
+                ENVIAR INSTRUÇÕES
+            </button>
+
+        </form>
+
+        <button id="backLoginButton" class="text-button" type="button">
+            Voltar para o login
+        </button>
+
+        <div id="recoveryMessage" class="message"></div>
+
+    </section>
+
+
+    <!-- NOVA SENHA -->
+    <section id="newPasswordView" class="login-container hidden">
+
+        <h2>Nova senha</h2>
+
+        <p class="subtitle">
+            Cadastre uma nova senha para sua conta.
+        </p>
+
+        <form id="newPasswordForm">
+
+            <label for="newPassword">Nova senha</label>
+
+            <input
+                type="password"
+                id="newPassword"
+                minlength="6"
+                required
+                placeholder="Mínimo de 6 caracteres"
+                autocomplete="new-password"
+            >
+
+            <label for="confirmPassword">Confirmar nova senha</label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                minlength="6"
+                required
+                placeholder="Digite novamente"
+                autocomplete="new-password"
+            >
+
+            <button type="submit" class="primary-button">
+                SALVAR NOVA SENHA
+            </button>
+
+        </form>
+
+        <div id="passwordMessage" class="message"></div>
+
+    </section>
+
+
+    <!-- ÁREA INTERNA -->
+    <section id="appView" class="hidden">
+
+        <div class="panel account-bar">
+
+            <div>
+                <h2 id="shopName">Minha oficina</h2>
+
+                <div class="welcome">
+                    Bem-vindo,
+                    <strong id="userName">Usuário</strong>
+                </div>
+
+                <span id="userRole" class="role-badge"></span>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                SAIR
+            </button>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Visão geral</h2>
+
+            <p class="welcome">
+                Seu acesso ao MotoGestor foi confirmado.
+                Esta é a área inicial do sistema.
+            </p>
+
+        </div>
+
         <!-- INDICADORES DO PAINEL -->
 <div class="modules" style="margin-bottom:20px;">
 
@@ -472,6 +881,415 @@
             </div>
 
         </div>
+
+    </section>
+
+</main>
+
+<footer>
+    MotoGestor © 2026 — Gestão profissional de oficina e peças
+</footer>
+
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(function () {
+
+    const config = window.MOTOGESTOR_CONFIG;
+
+    if (!config) {
+        alert("Erro: arquivo config.js não encontrado.");
+        return;
+    }
+
+    if (!window.supabase || !window.supabase.createClient) {
+        alert("Erro ao carregar a biblioteca Supabase.");
+        return;
+    }
+
+    const supabase = window.supabase.createClient(
+        config.SUPABASE_URL,
+        config.SUPABASE_PUBLISHABLE_KEY
+    );
+
+    window.motogestor = supabase;
+
+    const loginView = document.getElementById("loginView");
+    const recoveryView = document.getElementById("recoveryView");
+    const newPasswordView = document.getElementById("newPasswordView");
+    const appView = document.getElementById("appView");
+
+    function showView(view) {
+        [
+            loginView,
+            recoveryView,
+            newPasswordView,
+            appView
+        ].forEach(element => element.classList.add("hidden"));
+
+        view.classList.remove("hidden");
+    }
+
+    function showMessage(elementId, message, type) {
+        const element = document.getElementById(elementId);
+        element.textContent = message;
+        element.className = "message " + type;
+    }
+
+    function clearMessage(elementId) {
+        const element = document.getElementById(elementId);
+        element.textContent = "";
+        element.className = "message";
+    }
+
+    function translateRole(role) {
+        const roles = {
+            owner: "Proprietário",
+            manager: "Gerente",
+            mechanic: "Mecânico",
+            seller: "Vendedor",
+            stock: "Estoque"
+        };
+
+        return roles[role] || role;
+    }
+
+    async function loadUserArea(user) {
+
+        showView(appView);
+
+        document.getElementById("userName").textContent =
+            user.email || "Usuário";
+
+        document.getElementById("shopName").textContent =
+            "Carregando oficina...";
+
+        const { data: memberships, error: membershipError } =
+            await supabase
+                .from("shop_members")
+                .select("shop_id, role, is_active")
+                .eq("user_id", user.id)
+                .eq("is_active", true)
+                .limit(1);
+
+        if (membershipError) {
+            console.error(membershipError);
+            showView(loginView);
+            showMessage(
+                "loginMessage",
+                "Não foi possível verificar seu acesso à oficina. Verifique as permissões do banco.",
+                "error"
+            );
+            return;
+        }
+
+        if (!memberships || memberships.length === 0) {
+            await supabase.auth.signOut();
+
+            showView(loginView);
+
+            showMessage(
+                "loginMessage",
+                "Sua conta não possui vínculo ativo com uma oficina.",
+                "error"
+            );
+
+            return;
+        }
+
+        const membership = memberships[0];
+
+        const { data: shop, error: shopError } = await supabase
+            .from("shops")
+            .select("name")
+            .eq("id", membership.shop_id)
+            .maybeSingle();
+
+        if (shopError || !shop) {
+            console.error(shopError);
+
+            showView(loginView);
+
+            showMessage(
+                "loginMessage",
+                "Não foi possível carregar os dados da oficina.",
+                "error"
+            );
+
+            return;
+        }
+
+        const { data: profile } = await supabase
+            .from("profiles")
+            .select("full_name")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        document.getElementById("shopName").textContent =
+            shop.name || "Minha oficina";
+
+        document.getElementById("userName").textContent =
+            profile?.full_name || user.email || "Usuário";
+
+        document.getElementById("userRole").textContent =
+            translateRole(membership.role);
+await updateDashboard(membership.shop_id);
+    }
+// ATUALIZAR INDICADORES DO PAINEL
+async function updateDashboard(shopId) {
+
+    const tables = [
+        { table: "clients", element: "dashClients", label: "cadastrados" },
+        { table: "motorcycles", element: "dashMotorcycles", label: "cadastradas" },
+        { table: "products", element: "dashProducts", label: "cadastrados" }
+    ];
+
+    for (const item of tables) {
+
+        const { count, error } = await supabase
+            .from(item.table)
+            .select("*", { count: "exact", head: true })
+            .eq("shop_id", shopId);
+
+        const element = document.getElementById(item.element);
+
+        if (!error) {
+            element.textContent = `${count || 0} ${item.label}`;
+        } else {
+            console.error("Erro ao carregar " + item.table, error);
+            element.textContent = "Indisponível";
+        }
+    }
+
+    const { data: orders, error: ordersError } = await supabase
+        .from("service_orders")
+        .select("status")
+        .eq("shop_id", shopId)
+        .not("status", "in", '("finished","delivered","cancelled")');
+
+    const ordersElement = document.getElementById("dashOrders");
+
+    if (!ordersError) {
+        ordersElement.textContent =
+            `${orders.length} ordens`;
+    } else {
+        console.error("Erro ao carregar ordens", ordersError);
+        ordersElement.textContent = "Indisponível";
+    }
+}
+
+    // LOGIN
+    document.getElementById("loginForm")
+        .addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            clearMessage("loginMessage");
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const button = document.getElementById("loginButton");
+
+            button.disabled = true;
+            button.textContent = "VERIFICANDO...";
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            button.disabled = false;
+            button.textContent = "ENTRAR NO SISTEMA";
+
+            if (error) {
+                showMessage(
+                    "loginMessage",
+                    "Não foi possível entrar. Confira seu e-mail e sua senha.",
+                    "error"
+                );
+
+                return;
+            }
+
+            await loadUserArea(data.user);
+        });
+
+
+    // ABRIR RECUPERAÇÃO
+    document.getElementById("forgotButton")
+        .addEventListener("click", function () {
+
+            document.getElementById("recoveryEmail").value =
+                document.getElementById("email").value.trim();
+
+            clearMessage("recoveryMessage");
+
+            showView(recoveryView);
+        });
+
+
+    // VOLTAR AO LOGIN
+    document.getElementById("backLoginButton")
+        .addEventListener("click", function () {
+
+            clearMessage("loginMessage");
+            showView(loginView);
+        });
+
+
+    // ENVIAR RECUPERAÇÃO
+    document.getElementById("recoveryForm")
+        .addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            clearMessage("recoveryMessage");
+
+            const email =
+                document.getElementById("recoveryEmail").value.trim();
+
+            const { error } = await supabase.auth.resetPasswordForEmail(
+                email,
+                {
+                    redirectTo: window.location.origin +
+                        window.location.pathname
+                }
+            );
+
+            if (error) {
+                showMessage(
+                    "recoveryMessage",
+                    "Não foi possível enviar a solicitação: " + error.message,
+                    "error"
+                );
+
+                return;
+            }
+
+            showMessage(
+                "recoveryMessage",
+                "Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.",
+                "success"
+            );
+        });
+
+
+    // SALVAR NOVA SENHA
+    document.getElementById("newPasswordForm")
+        .addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            clearMessage("passwordMessage");
+
+            const password =
+                document.getElementById("newPassword").value;
+
+            const confirmation =
+                document.getElementById("confirmPassword").value;
+
+            if (password.length < 6) {
+                showMessage(
+                    "passwordMessage",
+                    "A senha precisa ter pelo menos 6 caracteres.",
+                    "error"
+                );
+                return;
+            }
+
+            if (password !== confirmation) {
+                showMessage(
+                    "passwordMessage",
+                    "As senhas não são iguais.",
+                    "error"
+                );
+                return;
+            }
+
+            const { error } = await supabase.auth.updateUser({
+                password: password
+            });
+
+            if (error) {
+                showMessage(
+                    "passwordMessage",
+                    "Erro ao atualizar a senha: " + error.message,
+                    "error"
+                );
+                return;
+            }
+
+            showMessage(
+                "passwordMessage",
+                "Senha atualizada com sucesso! Você já pode acessar o sistema.",
+                "success"
+            );
+
+            setTimeout(async function () {
+                await supabase.auth.signOut();
+                showView(loginView);
+            }, 2000);
+        });
+
+
+    // SAIR
+    document.getElementById("logoutButton")
+        .addEventListener("click", async function () {
+
+            await supabase.auth.signOut();
+            showView(loginView);
+        });
+
+
+    // MONITORAR AUTENTICAÇÃO
+    supabase.auth.onAuthStateChange(function (event, session) {
+
+        if (event === "PASSWORD_RECOVERY") {
+            showView(newPasswordView);
+            return;
+        }
+
+        if (event === "SIGNED_OUT") {
+            showView(loginView);
+            return;
+        }
+
+        if (event === "SIGNED_IN" && session?.user) {
+            setTimeout(function () {
+                loadUserArea(session.user);
+            }, 0);
+        }
+    });
+
+
+    // VERIFICAR SESSÃO EXISTENTE
+    async function initialize() {
+
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error) {
+            console.error(error);
+            showView(loginView);
+            return;
+        }
+
+        if (data.session?.user) {
+            await loadUserArea(data.session.user);
+        } else {
+            showView(loginView);
+        }
+    }
+
+    initialize();
+
+})();
+</script>
+
+</body>
+</html>
 
     </section>
 
