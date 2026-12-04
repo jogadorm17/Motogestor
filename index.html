@@ -1215,11 +1215,11 @@
                         "Erro ao salvar: " + (error.message || "Verifique os dados.");
 
                 } finally {
-                    button.disabled = false;
-                    button.textContent = productId
-                        ? "Atualizar produto"
-                        : "Salvar produto";
-                }
+    button.disabled = false;
+    button.textContent = document.getElementById("productId").value
+        ? "Atualizar produto"
+        : "Salvar produto";
+}
             });
 
             async function toggleProduct(productId) {
