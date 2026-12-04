@@ -738,11 +738,13 @@
             let currentLoadRequest = 0;
 
             function showView(view) {
-                [loginView, recoveryView, newPasswordView, appView]
-                    .forEach(element => element.classList.add("hidden"));
+    [loginView, recoveryView, newPasswordView, appView]
+        .forEach(element => element.classList.add("hidden"));
 
-                view.classList.remove("hidden");
-            }
+    productsSection.hidden = true;
+
+    view.classList.remove("hidden");
+}
 
             function showMessage(elementId, message, type) {
                 const element = document.getElementById(elementId);
