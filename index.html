@@ -241,7 +241,154 @@
             main { padding: 18px 12px; }
             .panel { padding: 18px; }
         }
-    </style>
+    /* MÓDULO DE PRODUTOS */
+.module-card-button {
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+}
+
+.module-card-button:hover {
+    border-color: var(--yellow);
+}
+
+.products-toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.products-toolbar input {
+    flex: 1 1 240px;
+}
+
+.secondary-button {
+    background: #3A3A3A;
+    color: var(--white);
+    padding: 11px 15px;
+}
+
+.product-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+}
+
+.product-form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.product-form-grid select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #151515;
+    color: white;
+    font-size: 15px;
+}
+
+.product-form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.product-form-actions button {
+    flex: 1;
+    min-width: 130px;
+}
+
+.product-list {
+    display: grid;
+    gap: 12px;
+}
+
+.product-row {
+    background: var(--card);
+    border: 1px solid #404040;
+    border-radius: 10px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.product-row h4 {
+    margin: 0 0 7px;
+    color: var(--white);
+}
+
+.product-meta {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.product-price {
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+.product-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.product-actions button {
+    padding: 9px 11px;
+    font-size: 12px;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #183D28;
+    color: #C7F5D5;
+}
+
+.status-pill.off {
+    background: #512626;
+    color: #FFDADA;
+}
+
+.empty-state {
+    padding: 22px;
+    text-align: center;
+    color: var(--gray);
+    background: #202020;
+    border: 1px dashed #555;
+    border-radius: 10px;
+}
+
+@media (max-width: 500px) {
+    .product-row {
+        grid-template-columns: 1fr;
+    }
+
+    .product-actions {
+        justify-content: flex-start;
+    }
+
+    .product-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-form-grid .full {
+        grid-column: auto;
+    }
+}</style>
 </head>
 
 <body>
@@ -396,10 +543,10 @@
             <!-- MÓDULOS -->
             <h3 class="section-title">Módulos do sistema</h3>
             <div class="modules">
-                <div class="module-card">
-                    <strong>📦 Produtos</strong>
-                    <span>Cadastro e controle de peças.</span>
-                </div>
+                <button class="module-card module-card-button" id="openProductsButton" type="button">
+    <strong>📦 Produtos</strong>
+    <span>Cadastro, consulta e atualização de peças.</span>
+</button>
 
                 <div class="module-card">
                     <strong>🏍️ Motocicletas</strong>
@@ -427,7 +574,130 @@
                 </div>
             </div>
         </section>
-    </main>
+    <!-- ÁREA DE PRODUTOS -->
+<section id="productsSection" hidden>
+
+    <div class="section-header">
+        <h2>📦 Produtos e Peças</h2>
+        <p>Cadastro e controle do estoque da oficina.</p>
+    </div>
+
+    <div class="products-toolbar">
+        <input
+            type="search"
+            id="productSearch"
+            placeholder="Buscar produto, código ou marca..."
+        >
+
+        <button type="button" id="newProductButton">
+            + Novo produto
+        </button>
+
+        <button type="button" class="secondary-button" id="backProductsButton">
+            Voltar
+        </button>
+    </div>
+
+    <div class="card" id="productFormCard" hidden>
+        <h3 id="productFormTitle">Cadastrar produto</h3>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <div class="product-form-grid">
+
+                <div>
+                    <label>Nome do produto *</label>
+                    <input id="productName" required>
+                </div>
+
+                <div>
+                    <label>Código / SKU</label>
+                    <input id="productSku">
+                </div>
+
+                <div>
+                    <label>Código de barras</label>
+                    <input id="productBarcode">
+                </div>
+
+                <div>
+                    <label>Categoria</label>
+                    <input id="productCategory">
+                </div>
+
+                <div>
+                    <label>Marca</label>
+                    <input id="productBrand">
+                </div>
+
+                <div>
+                    <label>Fornecedor</label>
+                    <select id="productSupplier">
+                        <option value="">Sem fornecedor</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Unidade</label>
+                    <select id="productUnit">
+                        <option value="un">Unidade</option>
+                        <option value="par">Par</option>
+                        <option value="kit">Kit</option>
+                        <option value=" litro">Litro</option>
+                        <option value="kg">Quilo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Preço de custo (R$)</label>
+                    <input type="number" id="productCost" min="0" step="0.01" value="0">
+                </div>
+
+                <div>
+                    <label>Preço de venda (R$)</label>
+                    <input type="number" id="productSalePrice" min="0" step="0.01" value="0">
+                </div>
+
+                <div>
+                    <label>Estoque inicial</label>
+                    <input type="number" id="productStock" min="0" step="0.001" value="0">
+                </div>
+
+                <div>
+                    <label>Estoque mínimo</label>
+                    <input type="number" id="productMinimum" min="0" step="0.001" value="0">
+                </div>
+
+                <div class="full">
+                    <label>Descrição</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <div class="product-form-actions">
+                <button type="submit" id="saveProductButton">
+                    Salvar produto
+                </button>
+
+                <button type="button" class="secondary-button" id="cancelProductButton">
+                    Cancelar
+                </button>
+            </div>
+
+            <p id="productFormMessage"></p>
+
+        </form>
+    </div>
+
+    <div id="productsList" class="product-list">
+        <div class="empty-state">Carregando produtos...</div>
+    </div>
+
+</section>
+<!-- FIM DA ÁREA DE PRODUTOS --></main>
 
     <footer>
         MotoGestor © 2026 — Gestão profissional de oficina e peças
@@ -641,7 +911,406 @@
 
                 await updateDashboard(membership.shop_id);
             }
+            // =====================================
+            // MÓDULO DE PRODUTOS E PEÇAS
+            // =====================================
 
+            let currentShopId = null;
+            let currentUserId = null;
+            let productsCache = [];
+
+            const productsSection = document.getElementById("productsSection");
+            const productFormCard = document.getElementById("productFormCard");
+            const productForm = document.getElementById("productForm");
+            const productsList = document.getElementById("productsList");
+
+            function escapeProductHTML(value) {
+                return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#039;"
+                    }[char];
+                });
+            }
+
+            function formatProductMoney(value) {
+                return Number(value || 0).toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                });
+            }
+
+            async function getCurrentShop() {
+                const { data: userData, error: userError } =
+                    await supabase.auth.getUser();
+
+                if (userError || !userData.user) {
+                    throw new Error("Sua sessão não está disponível. Entre novamente.");
+                }
+
+                currentUserId = userData.user.id;
+
+                const { data: memberships, error } = await supabase
+                    .from("shop_members")
+                    .select("shop_id")
+                    .eq("user_id", currentUserId)
+                    .eq("is_active", true)
+                    .limit(1);
+
+                if (error) throw error;
+
+                if (!memberships || memberships.length === 0) {
+                    throw new Error("Nenhuma oficina ativa foi encontrada.");
+                }
+
+                currentShopId = memberships[0].shop_id;
+            }
+
+            async function loadProductSuppliers() {
+                const select = document.getElementById("productSupplier");
+
+                select.innerHTML = '<option value="">Sem fornecedor</option>';
+
+                const { data, error } = await supabase
+                    .from("suppliers")
+                    .select("id, name")
+                    .eq("shop_id", currentShopId)
+                    .order("name");
+
+                if (error) {
+                    console.error("Erro ao carregar fornecedores:", error);
+                    return;
+                }
+
+                (data || []).forEach(supplier => {
+                    const option = document.createElement("option");
+                    option.value = supplier.id;
+                    option.textContent = supplier.name;
+                    select.appendChild(option);
+                });
+            }
+
+            async function loadProducts() {
+                productsList.innerHTML =
+                    '<div class="empty-state">Carregando produtos...</div>';
+
+                const { data, error } = await supabase
+                    .from("products")
+                    .select("*")
+                    .eq("shop_id", currentShopId)
+                    .order("name");
+
+                if (error) {
+                    console.error("Erro ao carregar produtos:", error);
+                    productsList.innerHTML =
+                        '<div class="empty-state">Não foi possível carregar os produtos.</div>';
+                    return;
+                }
+
+                productsCache = data || [];
+                renderProducts();
+            }
+
+            function renderProducts() {
+                const search = document
+                    .getElementById("productSearch")
+                    .value.trim()
+                    .toLowerCase();
+
+                const filtered = productsCache.filter(product => {
+                    const text = [
+                        product.name,
+                        product.sku,
+                        product.barcode,
+                        product.brand,
+                        product.category
+                    ].join(" ").toLowerCase();
+
+                    return text.includes(search);
+                });
+
+                if (filtered.length === 0) {
+                    productsList.innerHTML =
+                        '<div class="empty-state">Nenhum produto encontrado.</div>';
+                    return;
+                }
+
+                productsList.innerHTML = filtered.map(product => {
+                    const active = product.is_active !== false;
+
+                    return `
+                        <article class="product-row">
+                            <div>
+                                <h4>${escapeProductHTML(product.name)}</h4>
+
+                                <div class="product-meta">
+                                    ${product.sku
+                                        ? "Código: " + escapeProductHTML(product.sku) + "<br>"
+                                        : ""}
+                                    ${product.brand
+                                        ? "Marca: " + escapeProductHTML(product.brand) + "<br>"
+                                        : ""}
+                                    Categoria: ${escapeProductHTML(product.category || "Não informada")}<br>
+                                    Estoque: ${Number(product.current_stock || 0)}
+                                    ${escapeProductHTML(product.unit || "un")}<br>
+                                    Custo: ${formatProductMoney(product.purchase_cost)}
+                                    <br>
+                                    <span class="product-price">
+                                        Venda: ${formatProductMoney(product.sale_price)}
+                                    </span>
+                                    <br>
+                                    <span class="status-pill ${active ? "" : "off"}">
+                                        ${active ? "Ativo" : "Inativo"}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="product-actions">
+                                <button type="button"
+                                    class="secondary-button"
+                                    data-edit-product="${product.id}">
+                                    Editar
+                                </button>
+
+                                <button type="button"
+                                    class="secondary-button"
+                                    data-toggle-product="${product.id}">
+                                    ${active ? "Desativar" : "Ativar"}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            function resetProductForm() {
+                productForm.reset();
+
+                document.getElementById("productId").value = "";
+                document.getElementById("productCost").value = "0";
+                document.getElementById("productSalePrice").value = "0";
+                document.getElementById("productStock").value = "0";
+                document.getElementById("productMinimum").value = "0";
+
+                document.getElementById("productStock").disabled = false;
+
+                document.getElementById("productFormTitle").textContent =
+                    "Cadastrar produto";
+
+                document.getElementById("saveProductButton").textContent =
+                    "Salvar produto";
+
+                document.getElementById("productFormMessage").textContent = "";
+            }
+
+            function openNewProductForm() {
+                resetProductForm();
+                productFormCard.hidden = false;
+                document.getElementById("productName").focus();
+            }
+
+            function editProduct(productId) {
+                const product = productsCache.find(item => item.id === productId);
+
+                if (!product) return;
+
+                resetProductForm();
+
+                document.getElementById("productId").value = product.id;
+                document.getElementById("productName").value = product.name || "";
+                document.getElementById("productSku").value = product.sku || "";
+                document.getElementById("productBarcode").value = product.barcode || "";
+                document.getElementById("productCategory").value = product.category || "";
+                document.getElementById("productBrand").value = product.brand || "";
+                document.getElementById("productSupplier").value = product.supplier_id || "";
+                document.getElementById("productUnit").value = (product.unit || "un").trim();
+                document.getElementById("productCost").value = product.purchase_cost || 0;
+                document.getElementById("productSalePrice").value = product.sale_price || 0;
+                document.getElementById("productStock").value = product.current_stock || 0;
+                document.getElementById("productMinimum").value = product.minimum_stock || 0;
+                document.getElementById("productDescription").value = product.description || "";
+
+                // O estoque não será alterado durante uma edição.
+                document.getElementById("productStock").disabled = true;
+
+                document.getElementById("productFormTitle").textContent =
+                    "Editar produto";
+
+                document.getElementById("saveProductButton").textContent =
+                    "Atualizar produto";
+
+                productFormCard.hidden = false;
+
+                productFormCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+            productForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const button = document.getElementById("saveProductButton");
+                const message = document.getElementById("productFormMessage");
+                const productId = document.getElementById("productId").value;
+
+                button.disabled = true;
+                button.textContent = "Salvando...";
+                message.textContent = "";
+
+                const productData = {
+                    shop_id: currentShopId,
+                    name: document.getElementById("productName").value.trim(),
+                    sku: document.getElementById("productSku").value.trim() || null,
+                    barcode: document.getElementById("productBarcode").value.trim() || null,
+                    category: document.getElementById("productCategory").value.trim() || null,
+                    brand: document.getElementById("productBrand").value.trim() || null,
+                    supplier_id: document.getElementById("productSupplier").value || null,
+                    unit: document.getElementById("productUnit").value.trim() || "un",
+                    purchase_cost: Number(document.getElementById("productCost").value || 0),
+                    sale_price: Number(document.getElementById("productSalePrice").value || 0),
+                    minimum_stock: Number(document.getElementById("productMinimum").value || 0),
+                    description: document.getElementById("productDescription").value.trim() || null
+                };
+
+                try {
+                    let result;
+
+                    if (productId) {
+                        result = await supabase
+                            .from("products")
+                            .update(productData)
+                            .eq("id", productId)
+                            .eq("shop_id", currentShopId);
+                    } else {
+                        productData.current_stock =
+                            Number(document.getElementById("productStock").value || 0);
+
+                        productData.created_by = currentUserId;
+
+                        result = await supabase
+                            .from("products")
+                            .insert(productData);
+                    }
+
+                    if (result.error) throw result.error;
+
+                    message.textContent = "Produto salvo com sucesso!";
+
+                    resetProductForm();
+                    productFormCard.hidden = true;
+
+                    await loadProducts();
+                    await updateDashboard(currentShopId);
+
+                } catch (error) {
+                    console.error("Erro ao salvar produto:", error);
+
+                    message.textContent =
+                        "Erro ao salvar: " + (error.message || "Verifique os dados.");
+
+                } finally {
+                    button.disabled = false;
+                    button.textContent = productId
+                        ? "Atualizar produto"
+                        : "Salvar produto";
+                }
+            });
+
+            async function toggleProduct(productId) {
+                const product = productsCache.find(item => item.id === productId);
+
+                if (!product) return;
+
+                const newStatus = product.is_active === false;
+
+                const confirmation = confirm(
+                    newStatus
+                        ? "Deseja ativar este produto?"
+                        : "Deseja desativar este produto?"
+                );
+
+                if (!confirmation) return;
+
+                const { error } = await supabase
+                    .from("products")
+                    .update({ is_active: newStatus })
+                    .eq("id", productId)
+                    .eq("shop_id", currentShopId);
+
+                if (error) {
+                    console.error("Erro ao atualizar produto:", error);
+                    alert("Não foi possível atualizar o produto.");
+                    return;
+                }
+
+                await loadProducts();
+            }
+
+            // ABRIR MÓDULO DE PRODUTOS
+            document.getElementById("openProductsButton")
+                .addEventListener("click", async function () {
+                    try {
+                        await getCurrentShop();
+                        await loadProductSuppliers();
+                        await loadProducts();
+
+                        appView.hidden = true;
+                        appView.classList.add("hidden");
+
+                        productsSection.hidden = false;
+                        productsSection.scrollIntoView({ behavior: "smooth" });
+
+                    } catch (error) {
+                        console.error("Erro ao abrir produtos:", error);
+                        alert(error.message || "Não foi possível abrir os produtos.");
+                    }
+                });
+
+            // VOLTAR AO PAINEL
+            document.getElementById("backProductsButton")
+                .addEventListener("click", function () {
+                    productsSection.hidden = true;
+                    appView.hidden = false;
+                    appView.classList.remove("hidden");
+
+                    productFormCard.hidden = true;
+                    resetProductForm();
+
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+
+            // NOVO PRODUTO
+            document.getElementById("newProductButton")
+                .addEventListener("click", openNewProductForm);
+
+            // CANCELAR FORMULÁRIO
+            document.getElementById("cancelProductButton")
+                .addEventListener("click", function () {
+                    productFormCard.hidden = true;
+                    resetProductForm();
+                });
+
+            // PESQUISAR PRODUTOS
+            document.getElementById("productSearch")
+                .addEventListener("input", renderProducts);
+
+            // EDITAR OU ATIVAR/DESATIVAR
+            productsList.addEventListener("click", function (event) {
+                const editButton = event.target.closest("[data-edit-product]");
+                const toggleButton = event.target.closest("[data-toggle-product]");
+
+                if (editButton) {
+                    editProduct(editButton.dataset.editProduct);
+                }
+
+                if (toggleButton) {
+                    toggleProduct(toggleButton.dataset.toggleProduct);
+                }
+            });
             // LOGIN
             document.getElementById("loginForm").addEventListener("submit", async function (event) {
                 event.preventDefault();
