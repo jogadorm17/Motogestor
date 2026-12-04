@@ -617,6 +617,7 @@
 
         document.getElementById("userRole").textContent =
             translateRole(membership.role);
+await updateDashboard(membership.shop_id);
     }
 // ATUALIZAR INDICADORES DO PAINEL
 async function updateDashboard(shopId) {
