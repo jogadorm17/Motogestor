@@ -1108,18 +1108,24 @@
                             </div>
 
                             <div class="product-actions">
-                                <button type="button"
-                                    class="secondary-button"
-                                    data-edit-product="${product.id}">
-                                    Editar
-                                </button>
+    <button type="button"
+        class="secondary-button"
+        data-stock-entry="${product.id}">
+        + Entrada
+    </button>
 
-                                <button type="button"
-                                    class="secondary-button"
-                                    data-toggle-product="${product.id}">
-                                    ${active ? "Desativar" : "Ativar"}
-                                </button>
-                            </div>
+    <button type="button"
+        class="secondary-button"
+        data-edit-product="${product.id}">
+        Editar
+    </button>
+
+    <button type="button"
+        class="secondary-button"
+        data-toggle-product="${product.id}">
+        ${active ? "Desativar" : "Ativar"}
+    </button>
+</div>
                         </article>
                     `;
                 }).join("");
