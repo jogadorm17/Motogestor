@@ -1294,7 +1294,88 @@
 
                 await loadProducts();
             }
+// ABRIR FORMULÁRIO DE ENTRADA DE ESTOQUE
+function openStockEntry(productId) {
+    const product = productsCache.find(item => item.id === productId);
 
+    if (!product) return;
+
+    document.getElementById("stockEntryProductId").value = product.id;
+    document.getElementById("stockEntryProductName").value = product.name;
+    document.getElementById("stockEntryQuantity").value = "";
+    document.getElementById("stockEntryCost").value = product.purchase_cost || 0;
+    document.getElementById("stockEntryNotes").value = "";
+    document.getElementById("stockEntryMessage").textContent = "";
+
+    document.getElementById("stockEntryCard").hidden = false;
+
+    document.getElementById("stockEntryCard").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// CANCELAR ENTRADA
+document.getElementById("cancelStockEntryButton")
+    .addEventListener("click", function () {
+        document.getElementById("stockEntryForm").reset();
+        document.getElementById("stockEntryCard").hidden = true;
+    });
+
+// SALVAR ENTRADA NO ESTOQUE
+document.getElementById("stockEntryForm")
+    .addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const button = document.getElementById("saveStockEntryButton");
+        const message = document.getElementById("stockEntryMessage");
+
+        const productId = document.getElementById("stockEntryProductId").value;
+        const quantity = Number(document.getElementById("stockEntryQuantity").value);
+        const cost = Number(document.getElementById("stockEntryCost").value);
+        const notes = document.getElementById("stockEntryNotes").value.trim();
+
+        if (!quantity || quantity <= 0 || cost < 0) {
+            message.textContent = "Informe uma quantidade e um custo válidos.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Registrando...";
+
+        try {
+            const { error } = await supabase
+                .from("stock_movements")
+                .insert({
+                    shop_id: currentShopId,
+                    product_id: productId,
+                    movement_type: "entry",
+                    quantity: quantity,
+                    unit_cost: cost,
+                    reference: "Entrada manual",
+                    notes: notes || null,
+                    created_by: currentUserId
+                });
+
+            if (error) throw error;
+
+            alert("Entrada registrada com sucesso!");
+
+            document.getElementById("stockEntryForm").reset();
+            document.getElementById("stockEntryCard").hidden = true;
+
+            await loadProducts();
+            await updateDashboard(currentShopId);
+
+        } catch (error) {
+            console.error("Erro na entrada de estoque:", error);
+            message.textContent = "Erro ao registrar: " + error.message;
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Confirmar entrada";
+        }
+    });
             // ABRIR MÓDULO DE PRODUTOS
             document.getElementById("openProductsButton")
                 .addEventListener("click", async function () {
