@@ -691,7 +691,44 @@
 
         </form>
     </div>
+<!-- REGISTRAR ENTRADA DE ESTOQUE -->
+<div class="panel" id="stockEntryCard" hidden>
+    <h3 id="stockEntryTitle">Registrar entrada de estoque</h3>
 
+    <form id="stockEntryForm">
+        <input type="hidden" id="stockEntryProductId">
+
+        <label>Produto</label>
+        <input id="stockEntryProductName" readonly>
+
+        <label>Quantidade recebida *</label>
+        <input type="number" id="stockEntryQuantity"
+            min="0.001" step="0.001" required>
+
+        <label>Custo unitário (R$)</label>
+        <input type="number" id="stockEntryCost"
+            min="0" step="0.01" required>
+
+        <label>Observação</label>
+        <input id="stockEntryNotes"
+            placeholder="Ex.: Compra de fornecedor">
+
+        <div class="product-form-actions">
+            <button type="submit" id="saveStockEntryButton">
+                Confirmar entrada
+            </button>
+
+            <button type="button"
+                class="secondary-button"
+                id="cancelStockEntryButton">
+                Cancelar
+            </button>
+        </div>
+
+        <p id="stockEntryMessage"></p>
+    </form>
+</div>
+<!-- FIM DA ENTRADA DE ESTOQUE -->
     <div id="productsList" class="product-list">
         <div class="empty-state">Carregando produtos...</div>
     </div>
