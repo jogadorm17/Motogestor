@@ -1426,17 +1426,24 @@ document.getElementById("stockEntryForm")
 
             // EDITAR OU ATIVAR/DESATIVAR
             productsList.addEventListener("click", function (event) {
-                const editButton = event.target.closest("[data-edit-product]");
-                const toggleButton = event.target.closest("[data-toggle-product]");
+    const stockButton = event.target.closest("[data-stock-entry]");
+    const editButton = event.target.closest("[data-edit-product]");
+    const toggleButton = event.target.closest("[data-toggle-product]");
 
-                if (editButton) {
-                    editProduct(editButton.dataset.editProduct);
-                }
+    if (stockButton) {
+        openStockEntry(stockButton.dataset.stockEntry);
+        return;
+    }
 
-                if (toggleButton) {
-                    toggleProduct(toggleButton.dataset.toggleProduct);
-                }
-            });
+    if (editButton) {
+        editProduct(editButton.dataset.editProduct);
+        return;
+    }
+
+    if (toggleButton) {
+        toggleProduct(toggleButton.dataset.toggleProduct);
+    }
+});
             // LOGIN
             document.getElementById("loginForm").addEventListener("submit", async function (event) {
                 event.preventDefault();
