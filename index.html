@@ -740,7 +740,64 @@
     </div>
 
 </section>
-<!-- FIM DA ÁREA DE PRODUTOS --></main>
+      <!-- ÁREA DE SAÍDAS DE ESTOQUE -->
+<section id="stockExitSection" hidden>
+
+    <div class="section-header">
+        <h2>📤 Saídas de estoque</h2>
+        <p>Registro e controle de peças retiradas.</p>
+    </div>
+
+    <div class="products-toolbar">
+        <button type="button" class="secondary-button" id="backStockExitButton">
+            Voltar
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Registrar saída</h3>
+
+        <form id="stockExitForm">
+
+            <label>Produto *</label>
+            <select id="stockExitProduct" required>
+                <option value="">Selecione um produto</option>
+            </select>
+
+            <p id="stockExitAvailable" class="welcome">
+                Selecione um produto para consultar o estoque.
+            </p>
+
+            <label>Tipo de saída *</label>
+            <select id="stockExitType" required>
+                <option value="sale">Venda no balcão</option>
+                <option value="work_order">Ordem de serviço</option>
+                <option value="loss">Perda ou avaria</option>
+                <option value="exit">Outra saída</option>
+            </select>
+
+            <label>Quantidade *</label>
+            <input type="number" id="stockExitQuantity"
+                min="0.001" step="0.001" required>
+
+            <label>Observação</label>
+            <input type="text" id="stockExitNotes"
+                placeholder="Ex.: Venda ou serviço realizado">
+
+            <div class="product-form-actions">
+                <button type="submit" id="saveStockExitButton">
+                    Confirmar saída
+                </button>
+            </div>
+
+            <p id="stockExitMessage"></p>
+
+        </form>
+    </div>
+
+</section>
+<!-- FIM DA ÁREA DE SAÍDAS -->
+</main>
 
     <footer>
         MotoGestor © 2026 — Gestão profissional de oficina e peças
