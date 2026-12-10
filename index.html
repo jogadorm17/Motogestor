@@ -1461,7 +1461,25 @@ document.getElementById("stockEntryForm")
                         alert(error.message || "Não foi possível abrir os produtos.");
                     }
                 });
+// ABRIR MÓDULO DE SAÍDAS DE ESTOQUE
+document.getElementById("openStockExitButton")
+    .addEventListener("click", async function () {
+        try {
+            await getCurrentShop();
 
+            appView.hidden = true;
+            appView.classList.add("hidden");
+
+            productsSection.hidden = true;
+            stockExitSection.hidden = false;
+
+            stockExitSection.scrollIntoView({ behavior: "smooth" });
+
+        } catch (error) {
+            console.error("Erro ao abrir saídas:", error);
+            alert(error.message || "Não foi possível abrir as saídas.");
+        }
+    });
             // VOLTAR AO PAINEL
             document.getElementById("backProductsButton")
                 .addEventListener("click", function () {
