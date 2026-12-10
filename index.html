@@ -551,10 +551,7 @@
     <span>Cadastro, consulta e atualização de peças.</span>
 </button>
 
-<button class="module-card module-card-button" id="openStockExitButton" type="button">
-    <strong>📤 Saídas de estoque</strong>
-    <span>Registro de vendas, peças utilizadas, perdas e retiradas.</span>
-</button>
+
 
 
                 <div class="module-card">
@@ -845,6 +842,7 @@
         .forEach(element => element.classList.add("hidden"));
 
     productsSection.hidden = true;
+    stockExitSection.hidden = true;
 
     view.classList.remove("hidden");
 }
@@ -1025,6 +1023,7 @@
             let productsCache = [];
 
             const productsSection = document.getElementById("productsSection");
+            const stockExitSection = document.getElementById("stockExitSection");
             const productFormCard = document.getElementById("productFormCard");
             const productForm = document.getElementById("productForm");
             const productsList = document.getElementById("productsList");
@@ -1461,25 +1460,170 @@ document.getElementById("stockEntryForm")
                         alert(error.message || "Não foi possível abrir os produtos.");
                     }
                 });
+// =====================================
+// MÓDULO DE SAÍDAS DE ESTOQUE
+// =====================================
+const stockExitProduct = document.getElementById("stockExitProduct");
+const stockExitForm = document.getElementById("stockExitForm");
+const stockExitMessage = document.getElementById("stockExitMessage");
+
+let stockExitProducts = [];
+
+function showStockExitMessage(message, isError) {
+    stockExitMessage.textContent = message;
+    stockExitMessage.style.color = isError ? "#FFBABA" : "#C7F5D5";
+}
+
+async function loadStockExitProducts() {
+    stockExitProduct.innerHTML = '<option value="">Carregando produtos...</option>';
+    stockExitProducts = [];
+
+    const { data, error } = await supabase
+        .from("products")
+        .select("id, name, current_stock, unit, purchase_cost")
+        .eq("shop_id", currentShopId)
+        .eq("is_active", true)
+        .order("name");
+
+    if (error) throw error;
+
+    stockExitProducts = data || [];
+    stockExitProduct.innerHTML = '<option value="">Selecione um produto</option>';
+
+    stockExitProducts.forEach(product => {
+        const option = document.createElement("option");
+        option.value = product.id;
+        option.textContent =
+            `${product.name} — Estoque: ${Number(product.current_stock || 0)} ${product.unit || "un"}`;
+        stockExitProduct.appendChild(option);
+    });
+
+    updateStockExitAvailable();
+
+    if (stockExitProducts.length === 0) {
+        stockExitProduct.innerHTML = '<option value="">Nenhum produto ativo cadastrado</option>';
+    }
+}
+
+function updateStockExitAvailable() {
+    const product = stockExitProducts.find(item => item.id === stockExitProduct.value);
+    const available = document.getElementById("stockExitAvailable");
+
+    if (!product) {
+        available.textContent = "Selecione um produto para consultar o estoque.";
+        return;
+    }
+
+    available.textContent =
+        `Disponível: ${Number(product.current_stock || 0)} ${product.unit || "un"}`;
+}
+
+stockExitProduct.addEventListener("change", updateStockExitAvailable);
+
 // ABRIR MÓDULO DE SAÍDAS DE ESTOQUE
 document.getElementById("openStockExitButton")
     .addEventListener("click", async function () {
         try {
             await getCurrentShop();
+            await loadStockExitProducts();
 
             appView.hidden = true;
             appView.classList.add("hidden");
-
             productsSection.hidden = true;
             stockExitSection.hidden = false;
 
+            stockExitForm.reset();
+            showStockExitMessage("", false);
+            updateStockExitAvailable();
             stockExitSection.scrollIntoView({ behavior: "smooth" });
-
         } catch (error) {
             console.error("Erro ao abrir saídas:", error);
             alert(error.message || "Não foi possível abrir as saídas.");
         }
     });
+
+// VOLTAR AO PAINEL A PARTIR DE SAÍDAS
+document.getElementById("backStockExitButton")
+    .addEventListener("click", function () {
+        stockExitSection.hidden = true;
+        appView.hidden = false;
+        appView.classList.remove("hidden");
+        stockExitForm.reset();
+        showStockExitMessage("", false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+// REGISTRAR SAÍDA DE ESTOQUE
+stockExitForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const button = document.getElementById("saveStockExitButton");
+    const productId = stockExitProduct.value;
+    const quantity = Number(document.getElementById("stockExitQuantity").value);
+    const movementType = document.getElementById("stockExitType").value;
+    const notes = document.getElementById("stockExitNotes").value.trim();
+    const product = stockExitProducts.find(item => item.id === productId);
+
+    if (!product) {
+        showStockExitMessage("Selecione um produto válido.", true);
+        return;
+    }
+
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+        showStockExitMessage("Informe uma quantidade maior que zero.", true);
+        return;
+    }
+
+    if (quantity > Number(product.current_stock || 0)) {
+        showStockExitMessage("Estoque insuficiente para essa saída.", true);
+        return;
+    }
+
+    const movementLabels = {
+        sale: "Venda no balcão",
+        work_order: "Ordem de serviço",
+        loss: "Perda ou avaria",
+        exit: "Outra saída"
+    };
+
+    button.disabled = true;
+    button.textContent = "Registrando...";
+    showStockExitMessage("", false);
+
+    try {
+        const { error } = await supabase
+            .from("stock_movements")
+            .insert({
+                shop_id: currentShopId,
+                product_id: product.id,
+                movement_type: movementType,
+                quantity: quantity,
+                unit_cost: Number(product.purchase_cost || 0),
+                reference: movementLabels[movementType],
+                notes: notes || null,
+                created_by: currentUserId
+            });
+
+        if (error) throw error;
+
+        showStockExitMessage("Saída registrada com sucesso!", false);
+        document.getElementById("stockExitQuantity").value = "";
+        document.getElementById("stockExitNotes").value = "";
+
+        await loadStockExitProducts();
+        await updateDashboard(currentShopId);
+    } catch (error) {
+        console.error("Erro ao registrar saída:", error);
+        showStockExitMessage(
+            error.message || "Não foi possível registrar a saída. Confira o estoque disponível.",
+            true
+        );
+        await loadStockExitProducts();
+    } finally {
+        button.disabled = false;
+        button.textContent = "Confirmar saída";
+    }
+});
             // VOLTAR AO PAINEL
             document.getElementById("backProductsButton")
                 .addEventListener("click", function () {
